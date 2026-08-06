@@ -445,7 +445,7 @@ class FigletString(unicode_string):
         return self.newFromList(out).rstrip()
 
     def normalize_surrounding_newlines(self):
-        return '\n' + self.strip_surrounding_newlines() + '\n'
+        return '\n' + self.strip_surrounding_newlines()
 
     def newFromList(self, list):
         return FigletString('\n'.join(list) + '\n')
