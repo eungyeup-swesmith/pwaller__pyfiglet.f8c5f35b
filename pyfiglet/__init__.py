@@ -224,38 +224,6 @@ class FigletFont(object):
                 infos.append(line)
         return '\n'.join(infos) if not short else infos[0]
 
-    @staticmethod
-    def installFonts(file_name):
-        """
-        Install the specified font file to this system.
-        """
-        if hasattr(importlib.resources.files('pyfiglet'), 'resolve'):
-            # Figlet looks like a standard directory - so lets use that to install new fonts.
-            location = str(importlib.resources.files('pyfiglet.fonts'))
-        else:
-            # Figlet is installed using a zipped resource - don't try to upload to it.
-            location = SHARED_DIRECTORY
-
-        print("Installing {} to {}".format(file_name, location))
-
-        # Make sure the required destination directory exists
-        if not os.path.exists(location):
-            os.makedirs(location)
-
-        # Copy the font definitions - unpacking any zip files as needed.
-        if os.path.splitext(file_name)[1].lower() == ".zip":
-            # Ignore any structure inside the ZIP file.
-            with zipfile.ZipFile(file_name) as zip_file:
-                for font in zip_file.namelist():
-                    font_file = os.path.basename(font)
-                    if not font_file:
-                        continue
-                    with zip_file.open(font) as src:
-                        with open(os.path.join(location, font_file), "wb") as dest:
-                            shutil.copyfileobj(src, dest)
-        else:
-            shutil.copy(file_name, location)
-
     def loadFont(self):
         """
         Parse loaded font data for the rendering engine to consume
