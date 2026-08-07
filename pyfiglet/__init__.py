@@ -632,8 +632,6 @@ class FigletBuilder(object):
 
     def updateSmushedCharInLeftBuffer(self, addLeft, idx, smushed):
         l = list(addLeft)
-        if idx < 0 or idx > len(l):
-            return addLeft
         l[idx] = smushed
         addLeft = ''.join(l)
         return addLeft
