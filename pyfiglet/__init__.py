@@ -226,6 +226,8 @@ class FigletFont(object):
 
     @staticmethod
     def installFonts(file_name):
+
+        print("Installing {} to {}".format(file_name, location))
         """
         Install the specified font file to this system.
         """
@@ -235,8 +237,6 @@ class FigletFont(object):
         else:
             # Figlet is installed using a zipped resource - don't try to upload to it.
             location = SHARED_DIRECTORY
-
-        print("Installing {} to {}".format(file_name, location))
 
         # Make sure the required destination directory exists
         if not os.path.exists(location):
