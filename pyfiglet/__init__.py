@@ -438,7 +438,6 @@ class FigletString(unicode_string):
         for row in self.splitlines():
             # if the row isn't empty or if we're in the middle of the font character, add the line.
             if row.strip() != "" or chars_seen:
-                chars_seen = True
                 out.append(row)
 
         # rstrip to get rid of the trailing newlines
