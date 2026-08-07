@@ -325,9 +325,6 @@ class FigletFont(object):
                         end = re.compile(re.escape(end) + r'{1,2}\s*$')
 
                     line = end.sub('', line)
-
-                    if len(line) > width:
-                        width = len(line)
                     chars.append(line)
                 return width, chars
 
