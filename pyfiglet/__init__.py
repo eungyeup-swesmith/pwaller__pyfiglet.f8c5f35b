@@ -622,9 +622,9 @@ class FigletBuilder(object):
     def getLeftSmushedChar(self, i, addLeft):
         idx = len(addLeft) - self.maxSmush + i
         if idx >= 0 and idx < len(addLeft):
-            left = addLeft[idx]
-        else:
             left = ''
+        else:
+            left = addLeft[idx]
         return left, idx
 
     def currentSmushAmount(self, curChar):
